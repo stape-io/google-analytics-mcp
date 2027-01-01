@@ -12,7 +12,19 @@ env:
   REPOSITORY: stape-production/stape/google-analytics-mcp
 
 jobs:
+  require-main:
+    name: Require the main branch
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Stop unless the run started from main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Production releases run only from main. This run started from ${GITHUB_REF}."
+          exit 1
+
   generate-image-tag:
+    needs: require-main
     name: Generate Docker Image Tag
     uses: ./.github/workflows/generate-tag.yaml
 
