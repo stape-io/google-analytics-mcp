@@ -286,3 +286,5 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the CLA and pull request process.
 ## Open Source
 
 The **MCP Server for Google Analytics 4** is a fork of [Google's official `google-analytics-mcp`](https://github.com/googleanalytics/google-analytics-mcp), maintained by [Stape Team](https://stape.io/) under the Apache 2.0 license.
+
+<!-- docs: mention configuration via example.env -->
